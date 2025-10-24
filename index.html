@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zoopers.shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff;
+            color: #222;
+        }
+
+        .navbar {
+            width: 100%;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .main-nav {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #d19176;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-align: center;
+            flex: 1 1 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links li {
+            font-size: 1.09rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #222;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #d19176;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-actions i,
+        .nav-actions .cart {
+            font-size: 1.1rem;
+            color: #d19176;
+            cursor: pointer;
+        }
+
+        .socials i {
+            color: #222;
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #d19176;
+            transition: all 0.3s;
+        }
+
+        .hero {
+            width: 100%;
+            min-height: 420px;
+            background: #f8f4f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 60px 20px 40px 20px;
+            text-align: center;
+        }
+
+        .hero img {
+            max-width: 350px;
+            width: 90vw;
+            border-radius: 8px;
+            box-shadow: 0 8px 36px 0 rgba(0, 0, 0, .10);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+            color: #444;
+            margin: 10px 0 0 0;
+            font-weight: bold;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .products {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .products-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .product-info p {
+            color: #777;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .product-info button {
+            background: #d19176;
+            border: none;
+            padding: 8px 16px;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .product-info button:hover {
+            background: #b36d55;
+        }
+
+        footer {
+            background: #222;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        footer button {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #d19176;
+            border: none;
+            padding: 8px 12px;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        footer button:hover {
+            background: #b36d55;
+        }
+
+        @media(max-width:900px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-actions {
+                margin-top: 10px;
+            }
+        }
+
+        @media(max-width:700px) {
+            .hero img {
+                max-width: 250px;
+            }
+
+            .products-wrapper {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                gap: 15px;
+                padding-bottom: 10px;
+            }
+
+            .product-card {
+                flex: 0 0 70%;
+                scroll-snap-align: start;
+            }
+
+            .products-wrapper::-webkit-scrollbar {
+                display: none;
+            }
+
+            footer button {
+                right: 50%;
+                transform: translateX(50%);
+                margin-top: 10px;
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="main-nav">
+            <div class="logo">zoopers.shop</div>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="shop-all.html">Shop All</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="socials">
+                    <a href="https://www.facebook.com/profile.php?id=61581206730650"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/zoopers.shop/"><i class="fab fa-instagram"></i></a>
+                </span>
+                <span class="auth" id="auth-btn"><i class="fas fa-user"></i> <a href="login.html"
+                        style="color:inherit; text-decoration:none;">Log In</a></span>
+                <span class="cart"><i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <img src="bag1.jpg" alt="Luxury Bag">
+        <h1 class="hero-title">Luxury Redefined</h1>
+        <p class="hero-tagline">Discover timeless elegance with our premium bag collection</p>
+    </section>
+
+    <section class="products">
+        <div class="products-wrapper">
+            <div class="product-card">
+                <img src="bag2.jpg" alt="Elegant Handbag">
+                <div class="product-info">
+                    <h3>Elegant Handbag</h3>
+                    <p>$249.00</p><button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="bag3.jpg" alt="Classic Tote">
+                <div class="product-info">
+                    <h3>Classic Tote</h3>
+                    <p>$199.00</p><button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="bag4.jpg" alt="Chic Clutch">
+                <div class="product-info">
+                    <h3>Chic Clutch</h3>
+                    <p>$149.00</p><button>Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="bag5.jpg" alt="Luxury Satchel">
+                <div class="product-info">
+                    <h3>Luxury Satchel</h3>
+                    <p>$299.00</p><button>Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Zoopers.shop. All rights reserved.
+        <button onclick="window.scrollTo({top:0, behavior:'smooth'});">Go to Top</button>
+    </footer>
+
+    <!-- ✅ Firebase Modular SDK Integration -->
+    <!-- Place near end of body (replace any other Firebase script blocks) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+        import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+
+        // COPY the exact config from Firebase console (Project settings -> SDK)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAq40HjPrlJq09gAlkH_yYImK9CCdmrvo8",
+            authDomain: "zoopers-1a43e.firebaseapp.com",
+            projectId: "zoopers-1a43e",
+            storageBucket: "zoopers-1a43e.appspot.com",
+            messagingSenderId: "663754848497",
+            appId: "1:663754848497:web:61d83ca63f3e70ce6f9150",
+            measurementId: "G-WXE956SKZ9",
+            databaseURL: "https://zoopers-1a43e-default-rtdb.firebaseio.com/"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            try { getAnalytics(app); } catch (e) { console.warn('Analytics init failed (ok for local tests):', e); }
+            const auth = getAuth(app);
+            const db = getDatabase(app);
+
+            console.log('Firebase initialized (modular).');
+
+            // DOM ready
+            window.addEventListener('DOMContentLoaded', () => {
+                // Hamburger toggle
+                const hamburger = document.getElementById('hamburger');
+                const navLinks = document.getElementById('nav-links');
+                hamburger?.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+                // Auth state
+                const authBtn = document.getElementById('auth-btn');
+                let userId = null;
+                onAuthStateChanged(auth, async (user) => {
+                    console.log('onAuthStateChanged:', user);
+                    if (user) {
+                        userId = user.uid;
+                        authBtn.innerHTML = `<i class="fas fa-user"></i> Sign Out`;
+                        authBtn.onclick = async () => {
+                            try {
+                                await signOut(auth);
+                                alert("Logged out successfully!");
+                                window.location.reload();
+                            } catch (err) { console.error('SignOut error', err); }
+                        };
+
+                        // load cart
+                        try {
+                            const cartRef = ref(db, 'carts/' + userId);
+                            const snap = await get(cartRef);
+                            const cart = snap.exists() ? snap.val() : [];
+                            document.getElementById('cart-count').innerText = cart.length;
+                        } catch (err) { console.error('Failed loading cart:', err); }
+
+                    } else {
+                        userId = null;
+                        authBtn.innerHTML = `<i class="fas fa-user"></i> <a href="login.html" style="color:inherit; text-decoration:none;">Log In</a>`;
+                    }
+                });
+
+                // Add to cart
+                const cartButtons = document.querySelectorAll('.product-info button');
+                cartButtons.forEach((btn, index) => {
+                    btn.addEventListener('click', async () => {
+                        if (!auth.currentUser) { alert('Please log in first!'); return; }
+                        const productCard = btn.closest('.product-info');
+                        const product = {
+                            id: index,
+                            name: productCard.querySelector('h3').innerText,
+                            price: productCard.querySelector('p').innerText
+                        };
+                        try {
+                            const cartRef = ref(db, 'carts/' + auth.currentUser.uid);
+                            const snap = await get(cartRef);
+                            const cart = snap.exists() ? snap.val() : [];
+                            cart.push(product);
+                            await set(cartRef, cart);
+                            document.getElementById('cart-count').innerText = cart.length;
+                            alert(`${product.name} added to cart!`);
+                        } catch (err) {
+                            console.error('Add to cart failed:', err);
+                            alert('Failed to add to cart — check console.');
+                        }
+                    });
+                });
+
+            });
+        } catch (initErr) {
+            console.error('Firebase initialization error:', initErr);
+            alert('Firebase init failed — open console for details.');
+        }
+    </script>
+
+</body>
+
+</html>

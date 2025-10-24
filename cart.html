@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoopers.shop - Cart</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f8f4f1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #d19176;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .cart-item:last-child {
+            border: none;
+        }
+
+        button {
+            background: #d19176;
+            border: none;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b36d55;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                db.ref('carts/' + user.uid).on('value', snapshot => {
+                    const items = snapshot.val() || [];
+                    const container = document.getElementById('cart-items');
+                    container.innerHTML = '';
+                    items.forEach((p, index) => {
+                        const div = document.createElement('div');
+                        div.className = 'cart-item';
+                        div.innerHTML = `<span>${p.name} - ${p.price}</span><button data-index="${index}">Remove</button>`;
+                        container.appendChild(div);
+                    });
+                    container.querySelectorAll('button').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const idx = btn.getAttribute('data-index');
+                            items.splice(idx, 1);
+                            db.ref('carts/' + user.uid).set(items);
+                        });
+                    });
+                });
+            } else {
+                alert('Please login first!');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+
+</html>
